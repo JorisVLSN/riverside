@@ -7,7 +7,7 @@ import { Lock, Play, Star } from "lucide-react";
 import type { Department } from "@/lib/content/types";
 import { CharacterAvatar } from "./avatar";
 
-export function HotelMap({ currentXp, departments, locale = "en" }: { currentXp: number; departments: Department[]; locale?: string }) {
+export function HotelMap({ currentXp, departments, completedLessonSlugs, locale = "en" }: { currentXp: number; departments: Department[]; completedLessonSlugs: string[]; locale?: string }) {
   return <div className="relative min-h-[760px] overflow-hidden rounded-[2rem] border border-slate-200 bg-[#eaf2ea] shadow-[0_24px_60px_rgba(30,41,59,.09)] paper-grid">
     <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/80 to-transparent" />
     <div className="absolute left-[8%] top-[12%] h-28 w-28 rounded-full bg-emerald-200/50 blur-2xl"/><div className="absolute bottom-[6%] right-[9%] h-40 w-40 rounded-full bg-sky-200/60 blur-3xl"/>
@@ -15,13 +15,15 @@ export function HotelMap({ currentXp, departments, locale = "en" }: { currentXp:
     {departments.map((department, index) => {
       const unlocked = currentXp >= department.requiredXp;
       const Icon = (Icons as unknown as Record<string, React.ComponentType<{size?: number}>>)[department.icon] ?? Star;
-      const href = department.lessons[0] ? `/lesson/${department.lessons[0].slug}` : "#";
+      const nextLesson = department.lessons.find(lesson => !completedLessonSlugs.includes(lesson.slug));
+      const href = nextLesson ? `/lesson/${nextLesson.slug}` : department.lessons[0] ? `/lesson/${department.lessons[0].slug}` : "#";
+      const complete = department.lessons.length > 0 && !nextLesson;
       return <motion.div key={department.id} initial={{ opacity: 0, scale: .85, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ delay: index * .08 }} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${department.position.x}%`, top: `${department.position.y}%` }}>
         <Link href={unlocked ? href : "#"} aria-label={`${department.name}${unlocked ? "" : ", locked"}`} className="group flex flex-col items-center">
           <span className="relative grid h-18 w-18 place-items-center rounded-[1.4rem] border-[5px] border-white text-white shadow-[0_8px_0_rgba(15,23,42,.15),0_15px_30px_rgba(15,23,42,.14)] transition group-hover:-translate-y-1 sm:h-21 sm:w-21" style={{ backgroundColor: unlocked ? department.color : "#94a3b8" }}>
-            {unlocked ? <Icon size={30}/> : <Lock size={25}/>} {department.id === "revenue" && <span className="absolute -right-3 -top-3 grid h-8 w-8 place-items-center rounded-full bg-orange-500 text-white ring-4 ring-white"><Play size={14} fill="currentColor"/></span>}
+            {unlocked ? <Icon size={30}/> : <Lock size={25}/>} {department.id === "revenue" && !complete && <span className="absolute -right-3 -top-3 grid h-8 w-8 place-items-center rounded-full bg-orange-500 text-white ring-4 ring-white"><Play size={14} fill="currentColor"/></span>}
           </span>
-          <span className="mt-3 max-w-32 rounded-xl bg-white/95 px-3 py-2 text-center shadow-sm ring-1 ring-slate-200"><b className="block text-xs sm:text-sm">{department.name}</b><small className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{unlocked ? department.kicker : `${department.requiredXp} XP`}</small></span>
+          <span className="mt-3 max-w-32 rounded-xl bg-white/95 px-3 py-2 text-center shadow-sm ring-1 ring-slate-200"><b className="block text-xs sm:text-sm">{department.name}</b><small className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{complete ? (locale === "hr" ? "Dovršeno" : "Complete") : unlocked ? department.kicker : `${department.requiredXp} XP`}</small></span>
         </Link>
       </motion.div>;
     })}

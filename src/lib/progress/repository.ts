@@ -10,6 +10,7 @@ export type LearnerProgress = {
   xp: number;
   streak: number;
   completedLessonIds: string[];
+  completedLessonSlugs: string[];
 };
 
 function initials(name: string) {
@@ -24,6 +25,10 @@ export async function getLearnerProgress(): Promise<LearnerProgress> {
   if (!user) throw new Error("Unauthorised");
   const { data } = await supabase.from("profiles").select("display_name,locale,role,xp,current_streak").eq("id", user.id).single();
   const { data: lessons } = await supabase.from("lesson_progress").select("lesson_id").eq("user_id", user.id).eq("status", "completed");
+  const lessonIds = lessons?.map(x => x.lesson_id) ?? [];
+  const { data: completedLessons } = lessonIds.length
+    ? await supabase.from("lessons").select("slug").in("id", lessonIds)
+    : { data: [] as Array<{ slug: string }> };
   const fallback = user.email?.split("@")[0] ?? "Learner";
   const displayName = data?.display_name?.trim() || fallback;
   return {
@@ -35,6 +40,7 @@ export async function getLearnerProgress(): Promise<LearnerProgress> {
     role: data?.role ?? "learner",
     xp: data?.xp ?? 0,
     streak: data?.current_streak ?? 0,
-    completedLessonIds: lessons?.map(x => x.lesson_id) ?? [],
+    completedLessonIds: lessonIds,
+    completedLessonSlugs: completedLessons?.map(x => x.slug) ?? [],
   };
 }
