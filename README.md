@@ -10,11 +10,11 @@ A production-oriented, story-driven hotel operations learning platform built wit
 - Admin course studio scaffold for modular block-based authoring
 - Supabase Auth, row-level security, learner progress and certificate models
 - English, Dutch, French and German translation scaffold
-- Guarded AI scenario endpoint with deterministic fallback
+- Guarded Gemini scenario-generation endpoint
 
 ## Local setup
 
-1. Copy `.env.example` to `.env.local` and add Supabase credentials. Without them the product runs in demo mode.
+1. Copy `.env.example` to `.env.local` and add Supabase and Gemini credentials. The live product requires Supabase; there is no demo persistence fallback.
 2. Apply `supabase/migrations/0001_initial_schema.sql`, then `supabase/seed.sql` in a Supabase project.
 3. Run `npm run dev`.
 
@@ -24,4 +24,4 @@ Import the repository into Vercel, add the variables from `.env.example`, and de
 
 ## Architecture
 
-Course content implements typed `LessonBlock` discriminated unions. This keeps the lesson player independent from the storage source and makes new block types (sorting, matching, branching scenarios) additive. Repositories isolate Supabase from UI code. AI generation is treated as an authoring/service adapter—not a runtime dependency—and should only persist instructor-approved output.
+Course content implements typed `LessonBlock` discriminated unions. This keeps the lesson player independent from the storage source and makes new block types additive. Repositories isolate Supabase from UI code. Gemini generation is treated as an authoring/service adapter; only instructor-approved output should be published.

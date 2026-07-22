@@ -6,7 +6,18 @@ const input = z.object({ lessonId: z.string().min(1), learningObjective: z.strin
 export async function POST(request: Request) {
   const parsed = input.safeParse(await request.json());
   if (!parsed.success) return NextResponse.json({ error: "Invalid scenario request", details: parsed.error.flatten() }, { status: 400 });
-  if (!process.env.OPENAI_API_KEY) return NextResponse.json({ mode: "template", scenario: { title: "A busy Friday at Riverside", setup: "Demand has risen quickly and only three rooms remain.", decisions: ["Review the current BAR", "Check channel availability", "Protect high-value inventory"] } });
-  return NextResponse.json({ mode: "ai-ready", message: "Provider adapter can be enabled with the approved model and content guardrails." }, { status: 501 });
+  const apiKey = process.env.GEMINI_API_KEY;
+  const model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+  if (!apiKey) return NextResponse.json({ error: "Gemini is not configured" }, { status: 503 });
+  const prompt = `You are an instructional designer for Riverside Hotel Academy. Create one realistic hotel operations scenario in ${parsed.data.locale}. Learning objective: ${parsed.data.learningObjective}. Difficulty: ${parsed.data.difficulty}. Return valid JSON only with title, setup, three decisions, correctDecision (0-2), and explanation. Do not invent hotel policies or legal claims.`;
+  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.5 } }),
+  });
+  if (!response.ok) return NextResponse.json({ error: "Gemini could not generate a scenario" }, { status: 502 });
+  const payload = await response.json();
+  const raw = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!raw) return NextResponse.json({ error: "Gemini returned an empty scenario" }, { status: 502 });
+  try { return NextResponse.json({ mode: "gemini", scenario: JSON.parse(raw) }); }
+  catch { return NextResponse.json({ error: "Gemini returned invalid JSON" }, { status: 502 }); }
 }
-

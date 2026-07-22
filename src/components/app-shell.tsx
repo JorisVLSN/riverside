@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Award, Flame, GraduationCap, Hotel, LayoutDashboard, Settings, ShieldCheck, Sparkles, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,8 @@ const nav = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const [progress, setProgress] = useState({ xp: 0, streak: 0 });
+  useEffect(() => { if (!pathname.startsWith("/auth")) fetch("/api/me").then(r => r.ok ? r.json() : null).then(data => data && setProgress({ xp: data.xp, streak: data.streak })).catch(() => undefined); }, [pathname]);
   if (pathname.startsWith("/lesson/")) return <>{children}</>;
   return <div className="min-h-screen bg-[#f7f8f4] text-slate-900">
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
@@ -23,8 +26,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span className="hidden sm:block"><b className="block font-serif text-lg leading-none">Riverside</b><small className="font-bold uppercase tracking-[.18em] text-orange-500">Hotel Academy</small></span>
         </Link>
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
-          <div className="flex items-center gap-2 rounded-xl bg-orange-50 px-3 py-2 font-extrabold text-orange-600"><Flame size={18} fill="currentColor"/><span>7</span><span className="hidden text-xs text-orange-500 sm:inline">day streak</span></div>
-          <div className="flex items-center gap-2 rounded-xl bg-violet-50 px-3 py-2 font-extrabold text-violet-600"><Sparkles size={18}/><span>420 XP</span></div>
+          <div className="flex items-center gap-2 rounded-xl bg-orange-50 px-3 py-2 font-extrabold text-orange-600"><Flame size={18} fill="currentColor"/><span>{progress.streak}</span><span className="hidden text-xs text-orange-500 sm:inline">day streak</span></div>
+          <div className="flex items-center gap-2 rounded-xl bg-violet-50 px-3 py-2 font-extrabold text-violet-600"><Sparkles size={18}/><span>{progress.xp} XP</span></div>
           <Link href="/admin" aria-label="Administration" className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 hover:text-slate-900"><Settings size={18}/></Link>
           <div className="grid h-10 w-10 place-items-center rounded-full bg-sky-500 text-xs font-black text-white">JD</div>
         </div>

@@ -2,12 +2,18 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Check, Clock3, Flame, Sparkles, Target, Trophy } from "lucide-react";
 import { departments } from "@/lib/content/course";
 import { CharacterAvatar } from "@/components/avatar";
+import { getLearnerProgress } from "@/lib/progress/repository";
 
-export default function DashboardPage() {
+export const dynamic = "force-dynamic";
+
+export default async function DashboardPage() {
+  const progress = await getLearnerProgress();
+  const nextLevel = (Math.floor(progress.xp / 500) + 1) * 500;
+  const toNext = nextLevel - progress.xp;
   return <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
     <div className="mb-8"><p className="text-xs font-black uppercase tracking-[.2em] text-orange-500">Wednesday, 22 July</p><h1 className="mt-2 font-serif text-4xl font-black">Good afternoon, Jamie.</h1><p className="mt-2 text-slate-500">Your next shift in Revenue is ready.</p></div>
     <div className="grid gap-5 md:grid-cols-3">
-      <Stat icon={Sparkles} label="Total XP" value="420" note="Top 18% this week" color="violet"/><Stat icon={Flame} label="Current streak" value="7 days" note="Personal best: 12" color="orange"/><Stat icon={Trophy} label="Hotel rank" value="Rookie" note="80 XP to Specialist" color="amber"/>
+      <Stat icon={Sparkles} label="Total XP" value={String(progress.xp)} note={`${progress.completedLessonIds.length} missions completed`} color="violet"/><Stat icon={Flame} label="Current streak" value={`${progress.streak} days`} note="Learn today to keep it going" color="orange"/><Stat icon={Trophy} label="Hotel rank" value={progress.xp >= 500 ? "Specialist" : "Rookie"} note={`${toNext} XP to next level`} color="amber"/>
     </div>
     <section className="mt-6 grid gap-6 lg:grid-cols-[1.35fr_.65fr]">
       <div className="overflow-hidden rounded-[1.7rem] bg-slate-900 text-white shadow-xl"><div className="grid gap-8 p-7 sm:grid-cols-[1fr_auto] sm:p-9"><div><p className="text-xs font-black uppercase tracking-[.2em] text-violet-300">Continue learning</p><h2 className="mt-3 font-serif text-3xl font-black">BAR & derived rates</h2><p className="mt-3 max-w-lg leading-relaxed text-slate-300">David has a pricing puzzle for you: two identical rooms, two different prices.</p><div className="mt-6 flex items-center gap-4 text-xs font-bold text-slate-400"><span className="flex items-center gap-1"><Clock3 size={15}/>9 min</span><span className="flex items-center gap-1"><Sparkles size={15}/>180 XP</span></div><Link href="/lesson/bar-and-derived-rates" className="mt-6 inline-flex h-12 items-center gap-2 rounded-2xl bg-orange-500 px-6 font-black shadow-[0_4px_0_#bd4d27] hover:bg-orange-400">Resume mission <ArrowRight size={18}/></Link></div><div className="self-center"><CharacterAvatar id="david" size="lg"/></div></div><div className="h-2 bg-slate-700"><div className="h-full w-1/3 bg-violet-500"/></div></div>

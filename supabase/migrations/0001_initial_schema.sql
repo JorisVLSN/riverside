@@ -90,3 +90,19 @@ create or replace function public.handle_new_user() returns trigger language plp
 begin insert into public.profiles(id,display_name) values(new.id,coalesce(new.raw_user_meta_data->>'full_name',split_part(new.email,'@',1))); return new; end; $$;
 create trigger on_auth_user_created after insert on auth.users for each row execute procedure public.handle_new_user();
 
+create or replace function public.complete_lesson(p_lesson_slug text, p_score integer)
+returns jsonb language plpgsql security definer set search_path=public as $$
+declare v_user uuid := auth.uid(); v_lesson public.lessons%rowtype; v_previous public.lesson_progress%rowtype; v_award integer := 0;
+begin
+  if v_user is null then raise exception 'Unauthorised'; end if;
+  select * into v_lesson from public.lessons where slug=p_lesson_slug and status='published' limit 1;
+  if v_lesson.id is null then raise exception 'Lesson not found'; end if;
+  select * into v_previous from public.lesson_progress where user_id=v_user and lesson_id=v_lesson.id;
+  if v_previous.status is distinct from 'completed' then v_award := v_lesson.xp_reward; end if;
+  insert into public.lesson_progress(user_id,lesson_id,status,score,attempts,xp_earned,started_at,completed_at)
+  values(v_user,v_lesson.id,'completed',p_score,1,v_award,now(),now())
+  on conflict(user_id,lesson_id) do update set status='completed',score=greatest(public.lesson_progress.score,excluded.score),attempts=public.lesson_progress.attempts+1,completed_at=now(),updated_at=now();
+  update public.profiles set xp=xp+v_award,last_activity_date=current_date,updated_at=now() where id=v_user;
+  return jsonb_build_object('xpAwarded',v_award,'score',p_score);
+end; $$;
+grant execute on function public.complete_lesson(text,integer) to authenticated;

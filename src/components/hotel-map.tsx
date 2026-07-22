@@ -7,9 +7,7 @@ import { Lock, Play, Star } from "lucide-react";
 import { departments } from "@/lib/content/course";
 import { CharacterAvatar } from "./avatar";
 
-const currentXp = 420;
-
-export function HotelMap() {
+export function HotelMap({ currentXp }: { currentXp: number }) {
   return <div className="relative min-h-[760px] overflow-hidden rounded-[2rem] border border-slate-200 bg-[#eaf2ea] shadow-[0_24px_60px_rgba(30,41,59,.09)] paper-grid">
     <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/80 to-transparent" />
     <div className="absolute left-[8%] top-[12%] h-28 w-28 rounded-full bg-emerald-200/50 blur-2xl"/><div className="absolute bottom-[6%] right-[9%] h-40 w-40 rounded-full bg-sky-200/60 blur-3xl"/>
@@ -31,4 +29,3 @@ export function HotelMap() {
     <div className="absolute bottom-5 right-5 rounded-2xl bg-slate-900 px-4 py-3 text-white shadow-lg"><p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Hotel completion</p><div className="mt-2 flex items-center gap-3"><div className="h-2 w-28 rounded-full bg-slate-700"><div className="h-full w-[32%] rounded-full bg-orange-500"/></div><b className="text-sm">32%</b></div></div>
   </div>;
 }
-
