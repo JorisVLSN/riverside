@@ -22,7 +22,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   ];
   if (pathname.startsWith("/lesson/")) return <>{children}</>;
   return <div className="min-h-screen bg-[#f7f8f4] text-slate-900">
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl print:hidden">
       <div className="mx-auto flex h-18 max-w-[1500px] items-center gap-5 px-4 lg:px-8">
         <Link href="/" className="flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-slate-900 text-white shadow-[0_3px_0_#f97316]"><Hotel size={21}/></span>
@@ -37,7 +37,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
     </header>
     <div className="mx-auto flex max-w-[1500px]">
-      <aside className="sticky top-18 hidden h-[calc(100vh-4.5rem)] w-60 shrink-0 border-r border-slate-200/80 bg-white/50 p-4 lg:block">
+      <aside className="sticky top-18 hidden h-[calc(100vh-4.5rem)] w-60 shrink-0 border-r border-slate-200/80 bg-white/50 p-4 print:hidden lg:block">
         <nav className="space-y-1">{nav.map((item) => { const Icon = item.icon; const active = pathname === item.href; return <Link key={item.href} href={item.href} className={cn("flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold", active ? "bg-slate-900 text-white shadow-sm" : "text-slate-500 hover:bg-white hover:text-slate-900")}><Icon size={19}/>{item.label}</Link> })}</nav>
         <div className="mt-8 rounded-2xl bg-slate-900 p-4 text-white"><Trophy className="mb-3 text-amber-400"/><p className="text-sm font-extrabold">{rank.name} · L{rank.level}</p><p className="mt-1 text-xs leading-relaxed text-slate-400">{rank.xpToNext} {copy.rankNote}</p><div className="mt-3 h-2 rounded-full bg-slate-700"><div className="h-full rounded-full bg-orange-500" style={{width:`${rank.progressPercent}%`}}/></div></div>
         {progress.role !== "learner" && <Link href="/admin" className="mt-4 flex items-center gap-2 px-4 py-3 text-xs font-bold text-slate-400"><ShieldCheck size={17}/>Admin workspace</Link>}
