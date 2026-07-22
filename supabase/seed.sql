@@ -6,9 +6,9 @@ insert into public.modules(id,course_id,slug,title,description,character_id,icon
 insert into public.lessons(id,module_id,slug,title,summary,estimated_minutes,xp_reward,sort_order,status) values
 ('30000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','welcome-to-riverside','Welcome to Riverside','Your first shift starts now.',6,100,1,'published'),
 ('30000000-0000-0000-0000-000000000002','20000000-0000-0000-0000-000000000002','room-products','What are we selling?','One room can become many products.',8,140,1,'published'),
-('30000000-0000-0000-0000-000000000003','20000000-0000-0000-0000-000000000003','bar-and-derived-rates','BAR & derived rates','Why the same room has several prices.',9,180,1,'published');
+('30000000-0000-0000-0000-000000000003','20000000-0000-0000-0000-000000000003','bar-and-derived-rates','BAR & derived rates','Why the same room has several prices.',9,180,1,'published'),
+('30000000-0000-0000-0000-000000000004','20000000-0000-0000-0000-000000000003','rate-fences','Rate fences & restrictions','Protect value without confusing the guest.',8,160,2,'published');
 insert into public.badges(slug,name,description,icon,rule,xp_bonus) values
 ('first-shift','First Shift','Complete your first lesson','Bell','{"completed_lessons":1}',25),
 ('rate-reader','Rate Reader','Finish BAR & derived rates','BadgeEuro','{"lesson_slug":"bar-and-derived-rates"}',50),
 ('perfect-stay','Perfect Stay','Complete a lesson without mistakes','Sparkles','{"minimum_score":100}',50);
-

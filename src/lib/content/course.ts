@@ -37,10 +37,54 @@ export const departments: Department[] = [
       ] },
     ],
   },
-  { id: "sales", name: "Sales Lounge", kicker: "Business mix", icon: "Users", color: "#e45d79", character: "olivia", requiredXp: 580, description: "Balance leisure, corporate, groups, MICE, wholesale and direct demand.", position: { x: 22, y: 42 }, lessons: [] },
-  { id: "distribution", name: "Distribution Hub", kicker: "Hotel technology", icon: "Network", color: "#1f9d8a", character: "david", requiredXp: 800, description: "Follow rates and reservations through PMS, CRS, booking engine and channel manager.", position: { x: 77, y: 39 }, lessons: [] },
-  { id: "housekeeping", name: "Housekeeping", kicker: "Room readiness", icon: "Sparkles", color: "#36a874", character: "sofia", requiredXp: 1050, description: "Master room status, priorities, linen and the front office handshake.", position: { x: 30, y: 19 }, lessons: [] },
-  { id: "finance", name: "Finance Suite", kicker: "Hotel accounting", icon: "Landmark", color: "#d7952a", character: "michael", requiredXp: 1300, description: "Understand folios, ledgers, deposits, revenue recognition and night audit.", position: { x: 69, y: 15 }, lessons: [] },
+  { id: "sales", name: "Sales Lounge", kicker: "Business mix", icon: "Users", color: "#e45d79", character: "olivia", requiredXp: 580, description: "Balance leisure, corporate, groups, MICE, wholesale and direct demand.", position: { x: 22, y: 42 }, lessons: [
+    { id: "segments", slug: "market-segments", title: "Meet the market segments", summary: "Learn why hotels group guests by booking behaviour and purpose.", duration: 8, xp: 110, blocks: [
+      { type: "dialogue", character: "olivia", text: "A corporate traveller, a weekend couple and a conference group may buy the same room, but they book for very different reasons." },
+      { type: "concept", eyebrow: "Segmentation", title: "Similar needs, different value", body: "Hotels segment demand by purpose, booking behaviour, channel and commercial conditions. Useful segments help teams price, forecast and communicate more effectively." },
+      { type: "question", prompt: "Which segment usually books meeting space together with guestrooms?", choices: ["MICE", "Walk-in leisure", "Crew only"], correct: 0, explanation: "Correct. MICE covers meetings, incentives, conferences and exhibitions, often combining rooms with event space and services." },
+    ] },
+    { id: "mix", slug: "healthy-business-mix", title: "Build a healthy business mix", summary: "Why the highest occupancy is not always the best result.", duration: 8, xp: 110, blocks: [
+      { type: "dialogue", character: "olivia", text: "A full hotel can still produce a disappointing result if every booking is heavily discounted or expensive to acquire." },
+      { type: "concept", eyebrow: "Commercial balance", title: "Mix protects demand and profit", body: "A healthy business mix balances rates, acquisition costs, booking windows, cancellation behaviour and demand across weekdays and weekends." },
+      { type: "question", prompt: "Why might a direct booking be more profitable than an OTA booking at the same room rate?", choices: ["Direct guests never cancel", "The hotel usually avoids OTA commission", "Direct guests always stay longer"], correct: 1, explanation: "Exactly. The gross room rate may match, but distribution commission reduces the OTA booking's net contribution." },
+    ] },
+  ] },
+  { id: "distribution", name: "Distribution Hub", kicker: "Hotel technology", icon: "Network", color: "#1f9d8a", character: "david", requiredXp: 800, description: "Follow rates and reservations through PMS, CRS, booking engine and channel manager.", position: { x: 77, y: 39 }, lessons: [
+    { id: "channel", slug: "channel-manager", title: "The channel manager", summary: "Follow availability, rates and bookings between hotel and channels.", duration: 9, xp: 130, blocks: [
+      { type: "dialogue", character: "david", text: "Without a channel manager, someone might need to update every OTA manually after each booking." },
+      { type: "concept", eyebrow: "Distribution bridge", title: "One update, many channels", body: "A channel manager distributes rates, availability and restrictions to connected channels, then returns reservations and cancellations to the hotel systems." },
+      { type: "question", prompt: "What problem does a channel manager primarily reduce?", choices: ["Slow room cleaning", "Inconsistent channel inventory and overbookings", "Incorrect restaurant menus"], correct: 1, explanation: "Correct. Fast inventory synchronisation reduces discrepancies and accidental overbooking across channels." },
+    ] },
+    { id: "stack", slug: "hotel-systems-stack", title: "PMS, CRS & booking engine", summary: "Understand the responsibilities of the core hotel systems.", duration: 9, xp: 120, blocks: [
+      { type: "dialogue", character: "david", text: "Hotel systems overlap, but each has a distinct job in the reservation journey." },
+      { type: "concept", eyebrow: "System landscape", title: "The PMS runs the stay", body: "The PMS supports on-property operations; the CRS centralises reservation inventory; the booking engine converts direct website visitors into reservations." },
+      { type: "question", prompt: "Which system normally powers booking on the hotel's own website?", choices: ["Booking engine", "Housekeeping board", "Night audit"], correct: 0, explanation: "Correct. The booking engine displays bookable products and completes direct online reservations." },
+    ] },
+  ] },
+  { id: "housekeeping", name: "Housekeeping", kicker: "Room readiness", icon: "Sparkles", color: "#36a874", character: "sofia", requiredXp: 1050, description: "Master room status, priorities, linen and the front office handshake.", position: { x: 30, y: 19 }, lessons: [
+    { id: "status", slug: "room-status", title: "Read the room status", summary: "Dirty, clean, inspected, OOO and OOS explained.", duration: 8, xp: 130, blocks: [
+      { type: "dialogue", character: "sofia", text: "A room is not ready for a guest simply because it looks clean. Its status must be communicated and verified." },
+      { type: "concept", eyebrow: "Shared truth", title: "Status coordinates the operation", body: "Room statuses tell Front Office and Housekeeping whether a room is occupied, dirty, clean, inspected, out of order or temporarily out of service." },
+      { type: "question", prompt: "What does OOO normally mean?", choices: ["Out of Order", "Only One Occupant", "Occupied on Option"], correct: 0, explanation: "Correct. Out of Order removes a room from sellable inventory because a significant issue prevents its use." },
+    ] },
+    { id: "priority", slug: "housekeeping-priorities", title: "Set daily priorities", summary: "Coordinate arrivals, departures and stay-over service.", duration: 8, xp: 120, blocks: [
+      { type: "dialogue", character: "sofia", text: "Cleaning every room well matters. Cleaning the right rooms in the right order matters too." },
+      { type: "concept", eyebrow: "Operational flow", title: "Priorities follow guest need", body: "Early arrivals, VIPs, departures and room moves influence the sequence of work. Live communication with Front Office prevents avoidable waits." },
+      { type: "question", prompt: "Which room would usually receive urgent priority?", choices: ["A vacant room with an early-arriving guest waiting", "A stay-over guest who requested late service", "A room already inspected"], correct: 0, explanation: "Correct. Preparing the room for a guest who is already waiting usually has immediate operational impact." },
+    ] },
+  ] },
+  { id: "finance", name: "Finance Suite", kicker: "Hotel accounting", icon: "Landmark", color: "#d7952a", character: "michael", requiredXp: 1300, description: "Understand folios, ledgers, deposits, revenue recognition and night audit.", position: { x: 69, y: 15 }, lessons: [
+    { id: "folio", slug: "folios-and-ledgers", title: "Folios & ledgers", summary: "See where guest charges and company balances live.", duration: 9, xp: 130, blocks: [
+      { type: "dialogue", character: "michael", text: "A reservation tells us what may happen. A folio records the financial activity that actually happens." },
+      { type: "concept", eyebrow: "Financial records", title: "Charges need a home", body: "The guest folio itemises charges and payments. Guest ledger balances relate to in-house guests, while city ledger balances are transferred for later settlement." },
+      { type: "question", prompt: "Where would a guest normally see room, breakfast and parking charges together?", choices: ["On the folio", "In the rate ladder", "On the room status board"], correct: 0, explanation: "Correct. The folio groups the guest's posted charges, credits and payments." },
+    ] },
+    { id: "cash", slug: "revenue-versus-cash", title: "Revenue is not cash", summary: "Understand deposits, settlement and night audit.", duration: 9, xp: 120, blocks: [
+      { type: "dialogue", character: "michael", text: "Receiving money and earning revenue are related, but they are not always the same event." },
+      { type: "concept", eyebrow: "Recognition", title: "Timing matters", body: "A deposit can be received before the stay, while room revenue is recognised as the service is delivered. Night audit closes the hotel day and posts recurring charges." },
+      { type: "question", prompt: "Is an advance deposit automatically room revenue on the day it is received?", choices: ["Always", "Not necessarily", "Only for OTA bookings"], correct: 1, explanation: "Correct. It is generally held as a liability until the hotel delivers the stay or applicable conditions determine otherwise." },
+    ] },
+  ] },
 ];
 
 export const badges = [

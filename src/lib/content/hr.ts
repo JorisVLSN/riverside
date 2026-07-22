@@ -29,4 +29,44 @@ export const hrLessons: Record<string, { title: string; summary: string; blocks:
     { eyebrow: "Kontrola", title: "Ograničenja oblikuju potražnju", body: "Minimalna duljina boravka, zabrana dolaska određenog dana i uvjeti otkazivanja pomažu hotelu prihvatiti najvrjedniju kombinaciju rezervacija." },
     { prompt: "Što znači MinLOS 2?", choices: ["Rezervirati najmanje dvije sobe", "Boraviti najmanje dvije noći", "Rezervirati dva dana unaprijed"], explanation: "Točno. Minimalna duljina boravka 2 zahtijeva boravak od najmanje dvije noći." },
   ] },
+  "market-segments": { title: "Upoznaj tržišne segmente", summary: "Zašto hoteli grupiraju goste prema ponašanju i svrsi putovanja.", blocks: [
+    { text: "Poslovni putnik, par na vikend-putovanju i konferencijska grupa mogu kupiti istu sobu, ali rezerviraju iz vrlo različitih razloga." },
+    { eyebrow: "Segmentacija", title: "Slične potrebe, različita vrijednost", body: "Hoteli segmentiraju potražnju prema svrsi, ponašanju pri rezervaciji, kanalu i komercijalnim uvjetima. Korisni segmenti olakšavaju određivanje cijena, prognoziranje i komunikaciju." },
+    { prompt: "Koji segment obično rezervira prostor za sastanke zajedno sa sobama?", choices: ["MICE", "Individualni gosti bez rezervacije", "Samo posade"], explanation: "Točno. MICE obuhvaća sastanke, incentive putovanja, konferencije i izložbe te često kombinira sobe s prostorima i uslugama za događaje." },
+  ] },
+  "healthy-business-mix": { title: "Izgradi zdravu strukturu poslovanja", summary: "Zašto najveća popunjenost nije uvijek najbolji rezultat.", blocks: [
+    { text: "Pun hotel i dalje može ostvariti slab rezultat ako su sve rezervacije snažno snižene ili skupe za pribavljanje." },
+    { eyebrow: "Komercijalna ravnoteža", title: "Struktura štiti potražnju i dobit", body: "Zdrava struktura poslovanja uravnotežuje cijene, troškove pribavljanja, vrijeme rezervacije, otkazivanja te potražnju radnim danom i vikendom." },
+    { prompt: "Zašto izravna rezervacija može biti profitabilnija od OTA rezervacije po istoj cijeni?", choices: ["Izravni gosti nikada ne otkazuju", "Hotel obično izbjegava OTA proviziju", "Izravni gosti uvijek ostaju dulje"], explanation: "Točno. Bruto cijena sobe može biti ista, ali distribucijska provizija smanjuje neto doprinos OTA rezervacije." },
+  ] },
+  "channel-manager": { title: "Channel manager", summary: "Prati raspoloživost, cijene i rezervacije između hotela i kanala.", blocks: [
+    { text: "Bez channel managera netko bi možda morao ručno ažurirati svaki OTA kanal nakon svake rezervacije." },
+    { eyebrow: "Distribucijski most", title: "Jedno ažuriranje, mnogo kanala", body: "Channel manager šalje cijene, raspoloživost i ograničenja povezanim kanalima te vraća rezervacije i otkazivanja u hotelske sustave." },
+    { prompt: "Koji problem channel manager prvenstveno smanjuje?", choices: ["Sporo čišćenje soba", "Neusklađenu raspoloživost i prekomjerne rezervacije", "Pogrešne jelovnike"], explanation: "Točno. Brza sinkronizacija raspoloživosti smanjuje razlike i slučajne prekomjerne rezervacije među kanalima." },
+  ] },
+  "hotel-systems-stack": { title: "PMS, CRS i booking engine", summary: "Razumij odgovornosti ključnih hotelskih sustava.", blocks: [
+    { text: "Hotelski sustavi djelomično se preklapaju, ali svaki ima posebnu ulogu u putu rezervacije." },
+    { eyebrow: "Sustavi hotela", title: "PMS upravlja boravkom", body: "PMS podržava operacije u hotelu; CRS centralizira rezervacijsku raspoloživost; booking engine pretvara posjetitelje hotelske web-stranice u izravne rezervacije." },
+    { prompt: "Koji sustav obično omogućuje rezervaciju na vlastitoj web-stranici hotela?", choices: ["Booking engine", "Ploča domaćinstva", "Noćna obrada"], explanation: "Točno. Booking engine prikazuje proizvode dostupne za rezervaciju i dovršava izravne internetske rezervacije." },
+  ] },
+  "room-status": { title: "Razumij status sobe", summary: "Objašnjenje statusa prljavo, čisto, pregledano, OOO i OOS.", blocks: [
+    { text: "Soba nije spremna za gosta samo zato što izgleda čisto. Njezin status mora biti priopćen i potvrđen." },
+    { eyebrow: "Zajednička istina", title: "Status koordinira operaciju", body: "Statusi govore recepciji i domaćinstvu je li soba zauzeta, prljava, čista, pregledana, izvan uporabe ili privremeno nedostupna." },
+    { prompt: "Što obično znači OOO?", choices: ["Out of Order — izvan uporabe", "Samo jedan gost", "Zauzeto na opciji"], explanation: "Točno. Out of Order uklanja sobu iz prodajne raspoloživosti jer ozbiljan problem onemogućuje korištenje." },
+  ] },
+  "housekeeping-priorities": { title: "Odredi dnevne prioritete", summary: "Koordiniraj dolaske, odlaske i uslugu za goste koji ostaju.", blocks: [
+    { text: "Važno je dobro očistiti svaku sobu. Jednako je važno čistiti prave sobe pravim redoslijedom." },
+    { eyebrow: "Operativni tijek", title: "Prioriteti prate potrebe gostiju", body: "Rani dolasci, VIP gosti, odlasci i premještaji soba utječu na redoslijed rada. Komunikacija s recepcijom sprječava nepotrebno čekanje." },
+    { prompt: "Koja soba obično ima hitan prioritet?", choices: ["Prazna soba za gosta koji je rano stigao i čeka", "Soba gosta koji je zatražio kasnu uslugu", "Već pregledana soba"], explanation: "Točno. Priprema sobe za gosta koji već čeka obično ima neposredan operativni učinak." },
+  ] },
+  "folios-and-ledgers": { title: "Foliji i knjige", summary: "Saznaj gdje se vode troškovi gosta i salda poduzeća.", blocks: [
+    { text: "Rezervacija govori što bi se moglo dogoditi. Folio bilježi financijsku aktivnost koja se zaista dogodila." },
+    { eyebrow: "Financijske evidencije", title: "Svaki trošak treba svoje mjesto", body: "Folio gosta prikazuje troškove i plaćanja. Guest ledger odnosi se na goste u hotelu, a city ledger na salda prenesena za kasnije podmirenje." },
+    { prompt: "Gdje gost obično zajedno vidi troškove sobe, doručka i parkiranja?", choices: ["Na foliju", "U ljestvici cijena", "Na ploči statusa soba"], explanation: "Točno. Folio objedinjuje knjižene troškove, odobrenja i plaćanja gosta." },
+  ] },
+  "revenue-versus-cash": { title: "Prihod nije gotovina", summary: "Razumij depozite, podmirenje i noćnu obradu.", blocks: [
+    { text: "Primanje novca i ostvarivanje prihoda povezani su, ali nisu uvijek isti događaj." },
+    { eyebrow: "Priznavanje", title: "Vrijeme je važno", body: "Depozit se može primiti prije boravka, dok se prihod od sobe priznaje pružanjem usluge. Noćna obrada zatvara hotelski dan i knjiži ponavljajuće troškove." },
+    { prompt: "Je li avansni depozit automatski prihod od sobe na dan primitka?", choices: ["Uvijek", "Ne nužno", "Samo za OTA rezervacije"], explanation: "Točno. Obično se vodi kao obveza dok hotel ne pruži boravak ili dok primjenjivi uvjeti ne odrede drukčije." },
+  ] },
 };
