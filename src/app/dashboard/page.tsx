@@ -4,6 +4,7 @@ import { getDepartments } from "@/lib/content/course";
 import { CharacterAvatar } from "@/components/avatar";
 import { getLearnerProgress } from "@/lib/progress/repository";
 import { ui } from "@/lib/i18n/ui";
+import { rankFromXp } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -13,11 +14,11 @@ export default async function DashboardPage() {
   const departments = getDepartments(progress.locale);
   const eligibleDepartments = departments.filter(d => progress.xp >= d.requiredXp);
   const nextEntry = eligibleDepartments.flatMap(department => department.lessons.map(lesson => ({ department, lesson }))).find(({lesson}) => !progress.completedLessonSlugs.includes(lesson.slug));
-  const nextLevel = (Math.floor(progress.xp / 500) + 1) * 500, toNext = nextLevel - progress.xp;
+  const rank = rankFromXp(progress.xp, progress.locale);
   const completedToday = Math.min(4, progress.completedLessonSlugs.length), dailyPercent = Math.round((completedToday / 4) * 100);
   return <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
     <div className="mb-8"><p className="text-xs font-black uppercase tracking-[.2em] text-orange-500">{copy.dashboard}</p><h1 className="mt-2 font-serif text-4xl font-black">{copy.welcome}, {progress.displayName}.</h1><p className="mt-2 text-slate-500">{copy.nextShift}</p></div>
-    <div className="grid gap-5 md:grid-cols-3"><Stat icon={Sparkles} label="Total XP" value={String(progress.xp)} note={`${progress.completedLessonSlugs.length} ${hr?"dovršenih zadataka":"missions completed"}`} color="violet"/><Stat icon={Flame} label={hr?"Trenutačni niz":"Current streak"} value={`${progress.streak} ${hr?"dana":"days"}`} note={hr?"Uči danas kako bi ga nastavio":"Learn today to keep it going"} color="orange"/><Stat icon={Trophy} label={hr?"Hotelska razina":"Hotel rank"} value={progress.xp>=500?"Specialist":"Rookie"} note={`${toNext} XP ${hr?"do sljedeće razine":"to next level"}`} color="amber"/></div>
+    <div className="grid gap-5 md:grid-cols-3"><Stat icon={Sparkles} label="Total XP" value={String(progress.xp)} note={`${progress.completedLessonSlugs.length} ${hr?"dovršenih zadataka":"missions completed"}`} color="violet"/><Stat icon={Flame} label={hr?"Trenutačni niz":"Current streak"} value={`${progress.streak} ${hr?"dana":"days"}`} note={hr?"Uči danas kako bi ga nastavio":"Learn today to keep it going"} color="orange"/><Stat icon={Trophy} label={hr?"Hotelska razina":"Hotel rank"} value={`${rank.name} · L${rank.level}`} note={`${rank.xpToNext} XP ${hr?"do sljedeće razine":"to next level"}`} color="amber"/></div>
     <section className="mt-6 grid gap-6 lg:grid-cols-[1.35fr_.65fr]">
       <div className="overflow-hidden rounded-[1.7rem] bg-slate-900 text-white shadow-xl">
         {nextEntry ? <><div className="grid gap-8 p-7 sm:grid-cols-[1fr_auto] sm:p-9"><div><p className="text-xs font-black uppercase tracking-[.2em] text-violet-300">{hr?"Nastavi učiti":"Continue learning"}</p><h2 className="mt-3 font-serif text-3xl font-black">{nextEntry.lesson.title}</h2><p className="mt-3 max-w-lg leading-relaxed text-slate-300">{nextEntry.lesson.summary}</p><div className="mt-6 flex items-center gap-4 text-xs font-bold text-slate-400"><span className="flex items-center gap-1"><Clock3 size={15}/>{nextEntry.lesson.duration} min</span><span className="flex items-center gap-1"><Sparkles size={15}/>{nextEntry.lesson.xp} XP</span></div><Link href={`/lesson/${nextEntry.lesson.slug}`} className="mt-6 inline-flex h-12 items-center gap-2 rounded-2xl bg-orange-500 px-6 font-black shadow-[0_4px_0_#bd4d27] hover:bg-orange-400">{hr?"Pokreni sljedeći zadatak":"Start next mission"}<ArrowRight size={18}/></Link></div><div className="self-center"><CharacterAvatar id={nextEntry.department.character} size="lg"/></div></div><div className="h-2 bg-slate-700"><div className="h-full w-1/3 bg-violet-500"/></div></> : <div className="p-9"><p className="text-xs font-black uppercase tracking-[.2em] text-emerald-300">{hr?"Sve je dovršeno":"All caught up"}</p><h2 className="mt-3 font-serif text-3xl font-black">{hr?"Dovršio si sve dostupne zadatke.":"You completed every available mission."}</h2><Link href="/" className="mt-6 inline-flex h-12 items-center gap-2 rounded-2xl bg-orange-500 px-6 font-black">{hr?"Otvori kartu hotela":"Open hotel map"}<ArrowRight size={18}/></Link></div>}

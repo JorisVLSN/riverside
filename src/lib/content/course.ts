@@ -85,6 +85,30 @@ export const departments: Department[] = [
       { type: "question", prompt: "Is an advance deposit automatically room revenue on the day it is received?", choices: ["Always", "Not necessarily", "Only for OTA bookings"], correct: 1, explanation: "Correct. It is generally held as a liability until the hotel delivers the stay or applicable conditions determine otherwise." },
     ] },
   ] },
+  { id: "events", name: "Events & Banqueting", kicker: "Meetings and celebrations", icon: "CalendarDays", color: "#c05a9d", character: "olivia", requiredXp: 1550, description: "Follow an event from enquiry and contract to BEO, service and final billing.", position: { x: 14, y: 9 }, lessons: [
+    { id: "event-life", slug: "event-lifecycle", title: "The event lifecycle", summary: "From first enquiry to final follow-up.", duration: 9, xp: 125, blocks: [
+      { type: "dialogue", character: "olivia", text: "A successful event begins long before guests enter the function room. Every promise must travel from Sales to Operations." },
+      { type: "concept", eyebrow: "End-to-end journey", title: "One event, many handoffs", body: "The event lifecycle normally covers enquiry, proposal, contract, planning, operational handover, delivery, billing and follow-up. Clear ownership at every stage prevents missed promises." },
+      { type: "question", prompt: "What usually happens after a client accepts the proposal and signs the agreement?", choices: ["Operational planning and detailed coordination", "The event is automatically completed", "The bedrooms are removed from the PMS"], correct: 0, explanation: "Correct. The confirmed event moves into detailed planning, where timings, layouts, menus, equipment and responsibilities are agreed." },
+    ] },
+    { id: "beo", slug: "beo-and-banquet-operations", title: "BEO & banquet operations", summary: "Turn a sales promise into an executable event plan.", duration: 10, xp: 125, blocks: [
+      { type: "dialogue", character: "olivia", text: "The banquet team cannot work from a vague promise. They need one reliable operational document." },
+      { type: "concept", eyebrow: "Banquet Event Order", title: "The BEO is the operational blueprint", body: "A BEO records the event date, spaces, timings, guest counts, room setup, menus, beverages, audiovisual needs, billing instructions and special requirements." },
+      { type: "question", prompt: "Why is a final guaranteed guest count important?", choices: ["It determines preparation, staffing and charging commitments", "It replaces the event contract", "It controls the hotel's room rate"], correct: 0, explanation: "Correct. The guarantee guides purchasing, production, setup and staffing, and often establishes the minimum billable quantity." },
+    ] },
+  ] },
+  { id: "food-beverage", name: "Food & Beverage", kicker: "Restaurants, bars and service", icon: "Utensils", color: "#b56b32", character: "alex", requiredXp: 1800, description: "Understand hotel outlets, service models, F&B revenue and food-cost fundamentals.", position: { x: 88, y: 9 }, lessons: [
+    { id: "outlets", slug: "food-and-beverage-outlets", title: "F&B outlets & service models", summary: "Breakfast, restaurants, bars, room service and banquets.", duration: 9, xp: 125, blocks: [
+      { type: "dialogue", character: "alex", text: "Food and Beverage is not one product. Breakfast, a cocktail bar, room service and a wedding banquet each operate differently." },
+      { type: "concept", eyebrow: "Outlet strategy", title: "Every outlet serves a purpose", body: "Hotel F&B may include breakfast, restaurants, bars, minibars, room service, banquets and outside catering. Each outlet has its own demand pattern, service style, staffing needs and profitability." },
+      { type: "question", prompt: "Which F&B operation is most directly linked to Events & Banqueting?", choices: ["Banquet service", "Minibar replenishment", "Grab-and-go retail only"], correct: 0, explanation: "Correct. Banquet service delivers the planned food, beverage and service sequence for meetings and social events." },
+    ] },
+    { id: "fb-economics", slug: "food-cost-and-fb-revenue", title: "Food cost & F&B revenue", summary: "Read the commercial logic behind the menu.", duration: 10, xp: 125, blocks: [
+      { type: "dialogue", character: "alex", text: "A popular dish is not automatically a profitable dish. Selling price, ingredient cost, waste and labour all matter." },
+      { type: "concept", eyebrow: "F&B economics", title: "Revenue is only half the story", body: "Hotels monitor average check, covers, outlet revenue, food cost percentage, beverage cost, waste and labour. Menu engineering considers both popularity and contribution margin." },
+      { type: "question", prompt: "If ingredient costs rise while menu prices stay unchanged, what normally happens to food cost percentage?", choices: ["It increases", "It decreases", "It is unaffected"], correct: 0, explanation: "Correct. Higher ingredient cost against the same selling price increases the food cost percentage and reduces contribution." },
+    ] },
+  ] },
 ];
 
 export const badges = [

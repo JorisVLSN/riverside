@@ -6,6 +6,8 @@ export const hrDepartments: Record<string, { name: string; kicker: string; descr
   distribution: { name: "Distribucijski centar", kicker: "Hotelska tehnologija", description: "Prati cijene i rezervacije kroz PMS, CRS, booking engine i channel manager." },
   housekeeping: { name: "Domaćinstvo", kicker: "Spremnost soba", description: "Savladaj statuse soba, prioritete, rublje i suradnju s recepcijom." },
   finance: { name: "Financije", kicker: "Hotelsko računovodstvo", description: "Razumij folije, knjige, depozite, priznavanje prihoda i noćnu obradu." },
+  events: { name: "Događanja i banketi", kicker: "Sastanci i proslave", description: "Prati događaj od upita i ugovora do BEO-a, izvedbe i završnog računa." },
+  "food-beverage": { name: "Hrana i piće", kicker: "Restorani, barovi i usluga", description: "Razumij hotelske prodajne točke, modele usluge, F&B prihod i osnove troška hrane." },
 };
 
 export const hrLessons: Record<string, { title: string; summary: string; blocks: Array<Record<string, unknown>> }> = {
@@ -68,5 +70,25 @@ export const hrLessons: Record<string, { title: string; summary: string; blocks:
     { text: "Primanje novca i ostvarivanje prihoda povezani su, ali nisu uvijek isti događaj." },
     { eyebrow: "Priznavanje", title: "Vrijeme je važno", body: "Depozit se može primiti prije boravka, dok se prihod od sobe priznaje pružanjem usluge. Noćna obrada zatvara hotelski dan i knjiži ponavljajuće troškove." },
     { prompt: "Je li avansni depozit automatski prihod od sobe na dan primitka?", choices: ["Uvijek", "Ne nužno", "Samo za OTA rezervacije"], explanation: "Točno. Obično se vodi kao obveza dok hotel ne pruži boravak ili dok primjenjivi uvjeti ne odrede drukčije." },
+  ] },
+  "event-lifecycle": { title: "Životni ciklus događaja", summary: "Od prvog upita do završnog kontakta.", blocks: [
+    { text: "Uspješan događaj počinje mnogo prije ulaska gostiju u dvoranu. Svako obećanje mora se prenijeti iz prodaje u operativu." },
+    { eyebrow: "Cjelovit put", title: "Jedan događaj, mnogo primopredaja", body: "Životni ciklus obično obuhvaća upit, ponudu, ugovor, planiranje, operativnu primopredaju, izvedbu, obračun i praćenje. Jasno vlasništvo u svakoj fazi sprječava propuštena obećanja." },
+    { prompt: "Što obično slijedi nakon što klijent prihvati ponudu i potpiše ugovor?", choices: ["Operativno planiranje i detaljna koordinacija", "Događaj se automatski smatra završenim", "Sobe se uklanjaju iz PMS-a"], explanation: "Točno. Potvrđeni događaj prelazi u detaljno planiranje vremena, postava, menija, opreme i odgovornosti." },
+  ] },
+  "beo-and-banquet-operations": { title: "BEO i banketne operacije", summary: "Pretvori prodajno obećanje u provediv plan događaja.", blocks: [
+    { text: "Banketni tim ne može raditi prema nejasnom obećanju. Treba jedan pouzdan operativni dokument." },
+    { eyebrow: "Banquet Event Order", title: "BEO je operativni nacrt", body: "BEO bilježi datum, prostore, vrijeme, broj gostiju, postav dvorane, menije, pića, AV potrebe, upute za naplatu i posebne zahtjeve." },
+    { prompt: "Zašto je konačni zajamčeni broj gostiju važan?", choices: ["Određuje pripremu, osoblje i obveze naplate", "Zamjenjuje ugovor", "Kontrolira cijenu hotelske sobe"], explanation: "Točno. Jamstvo usmjerava nabavu, proizvodnju, postav i raspored osoblja te često određuje minimalnu količinu za naplatu." },
+  ] },
+  "food-and-beverage-outlets": { title: "F&B prodajna mjesta i modeli usluge", summary: "Doručak, restorani, barovi, room service i banketi.", blocks: [
+    { text: "Hrana i piće nisu jedan proizvod. Doručak, koktel-bar, room service i svadbeni banket funkcioniraju različito." },
+    { eyebrow: "Strategija prodajnih mjesta", title: "Svako prodajno mjesto ima svrhu", body: "Hotelski F&B može uključivati doručak, restorane, barove, minibare, room service, bankete i vanjski catering. Svaki ima vlastitu potražnju, stil usluge, potrebe za osobljem i profitabilnost." },
+    { prompt: "Koja je F&B operacija najizravnije povezana s događanjima i banketima?", choices: ["Banketna usluga", "Dopunjavanje minibara", "Samo grab-and-go prodaja"], explanation: "Točno. Banketna usluga provodi planirani slijed hrane, pića i posluživanja za sastanke i društvena događanja." },
+  ] },
+  "food-cost-and-fb-revenue": { title: "Trošak hrane i F&B prihod", summary: "Razumij komercijalnu logiku iza menija.", blocks: [
+    { text: "Popularno jelo nije automatski profitabilno. Važni su prodajna cijena, trošak namirnica, otpad i rad." },
+    { eyebrow: "F&B ekonomika", title: "Prihod je samo pola priče", body: "Hoteli prate prosječan račun, broj gostiju, prihod prodajnog mjesta, postotak troška hrane i pića, otpad i rad. Menu engineering promatra popularnost i doprinos marži." },
+    { prompt: "Ako trošak namirnica raste, a cijene na meniju ostanu iste, što se obično događa s postotkom troška hrane?", choices: ["Raste", "Pada", "Ne mijenja se"], explanation: "Točno. Veći trošak namirnica uz istu prodajnu cijenu povećava postotak troška hrane i smanjuje doprinos." },
   ] },
 };
