@@ -1,13 +1,40 @@
 import { createClient } from "@/lib/supabase/server";
 
-export type LearnerProgress = { xp: number; streak: number; completedLessonIds: string[] };
+export type LearnerProgress = {
+  id: string;
+  email: string;
+  displayName: string;
+  initials: string;
+  locale: "en" | "nl" | "fr" | "de";
+  role: "learner" | "instructor" | "admin";
+  xp: number;
+  streak: number;
+  completedLessonIds: string[];
+};
+
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return (parts.length > 1 ? `${parts[0][0]}${parts.at(-1)?.[0]}` : name.slice(0, 2)).toUpperCase();
+}
 
 export async function getLearnerProgress(): Promise<LearnerProgress> {
   const supabase = await createClient();
   if (!supabase) throw new Error("Supabase is not configured");
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { xp: 0, streak: 0, completedLessonIds: [] };
-  const { data } = await supabase.from("profiles").select("xp,current_streak").eq("id", user.id).single();
+  if (!user) throw new Error("Unauthorised");
+  const { data } = await supabase.from("profiles").select("display_name,locale,role,xp,current_streak").eq("id", user.id).single();
   const { data: lessons } = await supabase.from("lesson_progress").select("lesson_id").eq("user_id", user.id).eq("status", "completed");
-  return { xp: data?.xp ?? 0, streak: data?.current_streak ?? 0, completedLessonIds: lessons?.map(x => x.lesson_id) ?? [] };
+  const fallback = user.email?.split("@")[0] ?? "Learner";
+  const displayName = data?.display_name?.trim() || fallback;
+  return {
+    id: user.id,
+    email: user.email ?? "",
+    displayName,
+    initials: initials(displayName),
+    locale: data?.locale ?? "en",
+    role: data?.role ?? "learner",
+    xp: data?.xp ?? 0,
+    streak: data?.current_streak ?? 0,
+    completedLessonIds: lessons?.map(x => x.lesson_id) ?? [],
+  };
 }
