@@ -1,4 +1,6 @@
 import type { Department } from "./types";
+import type { Locale } from "@/lib/i18n/config";
+import { hrDepartments, hrLessons } from "./hr";
 
 export const departments: Department[] = [
   {
@@ -48,10 +50,30 @@ export const badges = [
   { id: "hotel-polyglot", name: "Hotel Polyglot", description: "Learn in two languages", icon: "Languages", earned: false },
 ];
 
-export function getLesson(slug: string) {
-  for (const department of departments) {
+export function getDepartments(locale: Locale = "en"): Department[] {
+  if (locale !== "hr") return departments;
+  return departments.map((department) => {
+    const translatedDepartment = hrDepartments[department.id];
+    return {
+      ...department,
+      ...(translatedDepartment ?? {}),
+      lessons: department.lessons.map((lesson) => {
+        const translated = hrLessons[lesson.slug];
+        if (!translated) return lesson;
+        return {
+          ...lesson,
+          title: translated.title,
+          summary: translated.summary,
+          blocks: lesson.blocks.map((block, index) => ({ ...block, ...(translated.blocks[index] ?? {}) })) as typeof lesson.blocks,
+        };
+      }),
+    };
+  });
+}
+
+export function getLesson(slug: string, locale: Locale = "en") {
+  for (const department of getDepartments(locale)) {
     const lesson = department.lessons.find((item) => item.slug === slug);
     if (lesson) return { lesson, department };
   }
 }
-

@@ -4,10 +4,10 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import * as Icons from "lucide-react";
 import { Lock, Play, Star } from "lucide-react";
-import { departments } from "@/lib/content/course";
+import type { Department } from "@/lib/content/types";
 import { CharacterAvatar } from "./avatar";
 
-export function HotelMap({ currentXp }: { currentXp: number }) {
+export function HotelMap({ currentXp, departments, locale = "en" }: { currentXp: number; departments: Department[]; locale?: string }) {
   return <div className="relative min-h-[760px] overflow-hidden rounded-[2rem] border border-slate-200 bg-[#eaf2ea] shadow-[0_24px_60px_rgba(30,41,59,.09)] paper-grid">
     <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/80 to-transparent" />
     <div className="absolute left-[8%] top-[12%] h-28 w-28 rounded-full bg-emerald-200/50 blur-2xl"/><div className="absolute bottom-[6%] right-[9%] h-40 w-40 rounded-full bg-sky-200/60 blur-3xl"/>
@@ -26,6 +26,6 @@ export function HotelMap({ currentXp }: { currentXp: number }) {
       </motion.div>;
     })}
     <div className="absolute bottom-5 left-5 hidden items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-lg sm:flex"><CharacterAvatar id="alex" size="sm"/><div><p className="text-xs font-extrabold">Alex’s tip</p><p className="text-xs text-slate-500">Finish Revenue Office to unlock Sales.</p></div></div>
-    <div className="absolute bottom-5 right-5 rounded-2xl bg-slate-900 px-4 py-3 text-white shadow-lg"><p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Hotel completion</p><div className="mt-2 flex items-center gap-3"><div className="h-2 w-28 rounded-full bg-slate-700"><div className="h-full w-[32%] rounded-full bg-orange-500"/></div><b className="text-sm">32%</b></div></div>
+    <div className="absolute bottom-5 right-5 rounded-2xl bg-slate-900 px-4 py-3 text-white shadow-lg"><p className="text-[10px] font-black uppercase tracking-widest text-slate-400">{locale === "hr" ? "Dovršenost hotela" : "Hotel completion"}</p><div className="mt-2 flex items-center gap-3"><div className="h-2 w-28 rounded-full bg-slate-700"><div className="h-full w-[32%] rounded-full bg-orange-500"/></div><b className="text-sm">32%</b></div></div>
   </div>;
 }

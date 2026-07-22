@@ -1,17 +1,20 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Check, Clock3, Flame, Sparkles, Target, Trophy } from "lucide-react";
-import { departments } from "@/lib/content/course";
+import { getDepartments } from "@/lib/content/course";
 import { CharacterAvatar } from "@/components/avatar";
 import { getLearnerProgress } from "@/lib/progress/repository";
+import { ui } from "@/lib/i18n/ui";
 
 export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
   const progress = await getLearnerProgress();
+  const copy = ui(progress.locale);
+  const departments = getDepartments(progress.locale);
   const nextLevel = (Math.floor(progress.xp / 500) + 1) * 500;
   const toNext = nextLevel - progress.xp;
   return <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
-    <div className="mb-8"><p className="text-xs font-black uppercase tracking-[.2em] text-orange-500">Your learner dashboard</p><h1 className="mt-2 font-serif text-4xl font-black">Welcome back, {progress.displayName}.</h1><p className="mt-2 text-slate-500">Your next shift in Revenue is ready.</p></div>
+    <div className="mb-8"><p className="text-xs font-black uppercase tracking-[.2em] text-orange-500">{copy.dashboard}</p><h1 className="mt-2 font-serif text-4xl font-black">{copy.welcome}, {progress.displayName}.</h1><p className="mt-2 text-slate-500">{copy.nextShift}</p></div>
     <div className="grid gap-5 md:grid-cols-3">
       <Stat icon={Sparkles} label="Total XP" value={String(progress.xp)} note={`${progress.completedLessonIds.length} missions completed`} color="violet"/><Stat icon={Flame} label="Current streak" value={`${progress.streak} days`} note="Learn today to keep it going" color="orange"/><Stat icon={Trophy} label="Hotel rank" value={progress.xp >= 500 ? "Specialist" : "Rookie"} note={`${toNext} XP to next level`} color="amber"/>
     </div>

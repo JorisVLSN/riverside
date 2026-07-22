@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-const input = z.object({ lessonId: z.string().min(1), learningObjective: z.string().min(10), difficulty: z.enum(["intro", "intermediate", "advanced"]).default("intro"), locale: z.enum(["en","nl","fr","de"]).default("en") });
+const input = z.object({ lessonId: z.string().min(1), learningObjective: z.string().min(10), difficulty: z.enum(["intro", "intermediate", "advanced"]).default("intro"), locale: z.enum(["en","nl","fr","de","hr"]).default("en") });
 
 export async function POST(request: Request) {
   const parsed = input.safeParse(await request.json());

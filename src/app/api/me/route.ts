@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export async function GET(){try{return NextResponse.json(await getLearnerProgress());}catch{return NextResponse.json({error:"Profile unavailable"},{status:401});}}
 
-const updateInput = z.object({ displayName: z.string().trim().min(2).max(80), locale: z.enum(["en","nl","fr","de"]) });
+const updateInput = z.object({ displayName: z.string().trim().min(2).max(80), locale: z.enum(["en","nl","fr","de","hr"]) });
 export async function PATCH(request: Request) {
   const parsed = updateInput.safeParse(await request.json());
   if (!parsed.success) return NextResponse.json({ error: "Enter a name between 2 and 80 characters." }, { status: 400 });

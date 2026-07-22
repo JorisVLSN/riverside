@@ -7,7 +7,7 @@ create type public.progress_status as enum ('not_started','in_progress','complet
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   display_name text,
-  locale text not null default 'en' check (locale in ('en','nl','fr','de')),
+  locale text not null default 'en' check (locale in ('en','nl','fr','de','hr')),
   role public.app_role not null default 'learner',
   xp integer not null default 0 check (xp >= 0),
   current_streak integer not null default 0,
@@ -42,7 +42,7 @@ create table public.lesson_blocks (
 );
 create table public.translations (
   id uuid primary key default gen_random_uuid(), entity_type text not null, entity_id uuid not null,
-  locale text not null check (locale in ('en','nl','fr','de')), payload jsonb not null,
+  locale text not null check (locale in ('en','nl','fr','de','hr')), payload jsonb not null,
   status public.content_status not null default 'draft', unique(entity_type,entity_id,locale)
 );
 create table public.lesson_progress (

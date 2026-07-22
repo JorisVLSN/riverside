@@ -5,7 +5,7 @@ export type LearnerProgress = {
   email: string;
   displayName: string;
   initials: string;
-  locale: "en" | "nl" | "fr" | "de";
+  locale: "en" | "nl" | "fr" | "de" | "hr";
   role: "learner" | "instructor" | "admin";
   xp: number;
   streak: number;
